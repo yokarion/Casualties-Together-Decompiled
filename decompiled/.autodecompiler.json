@@ -11,9 +11,9 @@
       "assemblyName": "Multiupdater",
       "assemblyVersion": "1.0.0.0",
       "targetFramework": ".NETStandard,Version=v2.1",
-      "sha256": "6189dc1ce34dc05ddc2af24aa2037af17fcca3d4cd5df11d30620ac0197141ac",
-      "sourceUrl": "https://github.com/creaturefeaturelarry/casualties-together/releases/tag/v5.2.0",
-      "sourceRef": "v5.2.0",
+      "sha256": "a554482e5e91ab49e8bd0a814a732b5d02d66745309a9183d08d8678ef3ece37",
+      "sourceUrl": "https://github.com/creaturefeaturelarry/casualties-together/releases/tag/v5.5.0",
+      "sourceRef": "v5.5.0",
       "sourceFileCount": 10,
       "references": [
         {
@@ -36,7 +36,13 @@
         },
         {
           "name": "CasualtiesMP",
-          "version": "5.2.0.0",
+          "version": "5.5.0.0",
+          "resolved": false,
+          "framework": false
+        },
+        {
+          "name": "Mono.Security",
+          "version": "4.0.0.0",
           "resolved": false,
           "framework": false
         },

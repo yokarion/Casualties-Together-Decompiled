@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using BepInEx;
@@ -109,7 +110,8 @@ public class AutoUpdater : BaseUnityPlugin
 	{
 		try
 		{
-			return !Plugin.FORCE_DISABLE_MP_MOD && (!Plugin.SUCCESFULLY_INITIALIZED || Traverse.Create(typeof(Plugin)).Field("TARGET_GAME_VERSION").GetValue<string>() != Application.version);
+			string[] value = Traverse.Create(typeof(Plugin)).Field("TARGET_GAME_VERSION").GetValue<string[]>();
+			return !Plugin.FORCE_DISABLE_MP_MOD && (!Plugin.SUCCESFULLY_INITIALIZED || !value.Contains(Application.version));
 		}
 		catch (Exception)
 		{

@@ -31,7 +31,8 @@ internal class HTTPHandler
 		JToken obj2 = obj["assets"];
 		foreach (JToken item2 in (JArray)((obj2 is JArray) ? obj2 : null))
 		{
-			if (((object)item2[(object)"name"]).ToString().Contains("CasualtiesTogether"))
+			string text = ((object)item2[(object)"name"]).ToString();
+			if (text.StartsWith("MPMod_") && text.Contains("_fullgame"))
 			{
 				return (item, ((object)item2[(object)"browser_download_url"]).ToString());
 			}

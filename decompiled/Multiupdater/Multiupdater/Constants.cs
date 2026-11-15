@@ -10,5 +10,5 @@ internal class Constants
 
 	public const string MultiReleaseURL = "https://api.github.com/repos/creaturefeaturelarry/casualties-together/releases/latest";
 
-	public const string MultiArchiveNameContract = "CasualtiesTogether";
+	public const string MultiArchiveNameContract = "MPMod_";
 }

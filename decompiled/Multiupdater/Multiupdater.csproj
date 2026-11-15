@@ -15,6 +15,7 @@
     <Reference Include="Assembly-CSharp" />
     <Reference Include="BepInEx" />
     <Reference Include="CasualtiesMP" />
+    <Reference Include="Mono.Security" />
     <Reference Include="Newtonsoft.Json" />
     <Reference Include="Unity.TextMeshPro" />
     <Reference Include="Unity.VisualScripting.Core" />
