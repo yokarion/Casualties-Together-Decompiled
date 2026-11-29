@@ -8,7 +8,7 @@ internal static class Updater
 	{
 		AutoupdaterGUI.ShowUpdateButton = false;
 		FileOperations.InitTempDirectory();
-		AutoUpdater.LogMessage("Downloading");
+		AutoUpdater.LogMessage(UpdaterText.Get("au_downloading"));
 		string zippedPath;
 		try
 		{
@@ -16,22 +16,22 @@ internal static class Updater
 		}
 		catch
 		{
-			AutoUpdater.LogError("Github seems to be unreachable. Check your internet connection and github status.");
-			goto IL_00d2;
+			AutoUpdater.LogError(UpdaterText.Get("au_github_unreachable_long"));
+			goto IL_00eb;
 		}
-		AutoUpdater.LogMessage("Unpacking");
+		AutoUpdater.LogMessage(UpdaterText.Get("au_unpacking"));
 		try
 		{
 			FileOperations.UnzipFiles(zippedPath);
 		}
 		catch
 		{
-			AutoUpdater.LogError("Failed to unzip the update. Download might be corrupted. Retry.");
-			goto IL_00d2;
+			AutoUpdater.LogError(UpdaterText.Get("au_unzip_failed"));
+			goto IL_00eb;
 		}
-		AutoUpdater.LogMessage("Update staged! Restart the game to apply.");
+		AutoUpdater.LogMessage(UpdaterText.Get("au_staged"));
 		return true;
-		IL_00d2:
+		IL_00eb:
 		FileOperations.ClearTempDirectory();
 		AutoupdaterGUI.ShowUpdateButton = true;
 		return false;

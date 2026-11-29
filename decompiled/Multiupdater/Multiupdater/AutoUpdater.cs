@@ -140,11 +140,11 @@ public class AutoUpdater : BaseUnityPlugin
 		try
 		{
 			Updating = true;
-			LogMessage("Checking for updates");
+			LogMessage(UpdaterText.Get("au_checking"));
 			await ParseVersions();
 			if (remote != null && IsCurrentVersionOutdated())
 			{
-				LogMessage($"Update found! Your version: {local}; New version: {remote}!");
+				LogMessage(UpdaterText.Format("au_update_found", local, remote));
 				AutoupdaterGUI.ShowUpdateButton = true;
 				await InitiateUpdate();
 			}
@@ -210,7 +210,7 @@ public class AutoUpdater : BaseUnityPlugin
 			latestVersionAndURL = await GetLatestTagAndDownloadURL();
 			if (remote != null)
 			{
-				LogMessage($"Local version: {local}  Remote version: {remote}");
+				LogMessage(UpdaterText.Format("au_versions", local, remote));
 			}
 		}
 		catch (Exception arg)
@@ -251,7 +251,7 @@ public class AutoUpdater : BaseUnityPlugin
 		}
 		catch (TimeoutException)
 		{
-			LogMessage("Github unreachable");
+			LogMessage(UpdaterText.Get("au_github_unreachable"));
 			return (null, null);
 		}
 		catch (Exception arg)
@@ -281,13 +281,13 @@ public class AutoUpdater : BaseUnityPlugin
 		{
 			if (remote == local && flag)
 			{
-				LogMessage("You're running the latest version.");
+				LogMessage(UpdaterText.Get("au_latest"));
 				return false;
 			}
-			LogMessage("Multiplayer version is outdated");
+			LogMessage(UpdaterText.Get("au_outdated"));
 			return true;
 		}
-		LogMessage("You're running the pre-release build.");
+		LogMessage(UpdaterText.Get("au_prerelease"));
 		return false;
 	}
 
@@ -308,7 +308,7 @@ public class AutoUpdater : BaseUnityPlugin
 		}
 		catch (TimeoutException innerException)
 		{
-			LogMessage("Github unreachable when retrieving version.");
+			LogMessage(UpdaterText.Get("au_github_unreachable_version"));
 			throw new TimeoutException("Github unreachable when retrieving version", innerException);
 		}
 		catch (InvalidDataException innerException2)

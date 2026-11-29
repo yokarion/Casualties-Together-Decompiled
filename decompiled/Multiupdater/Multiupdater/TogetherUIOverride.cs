@@ -20,59 +20,50 @@ internal static class TogetherUIOverride
 
 	internal static void BuildUpdateButton()
 	{
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Expected O, but got Unknown
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Expected O, but got Unknown
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
 		RectTransform content = SettingsMenu_Start_MultiplayerPatch.content;
-		string text = "mmst_button_checkupdate";
-		bool flag = false;
-		string text2 = Lang.Get(ref text, ref flag);
+		string text = UpdaterText.Get("mmst_button_checkupdate");
 		GameObject g = default(GameObject);
 		Button button = default(Button);
 		TextMeshProUGUI val = default(TextMeshProUGUI);
-		SettingsMenu_Start_MultiplayerPatch.CreateSettingButton(ref text2, ref SettingsMenu_Start_MultiplayerPatch.contentHeight, ref g, ref button, ref val);
+		SettingsMenu_Start_MultiplayerPatch.CreateSettingButton(ref text, ref SettingsMenu_Start_MultiplayerPatch.contentHeight, ref g, ref button, ref val);
 		SettingsMenu_Start_MultiplayerPatch.UpdateButton = g;
 		RealUpdateButton = g;
+		string text2;
 		if (_CHECKFORUPDATEBUTTON_IS_RESTART)
 		{
 			GameObject obj = g;
-			text = "mmst_button_restart";
-			flag = false;
-			text2 = Lang.Get(ref text, ref flag);
-			string text3 = "mmst_button_restart_desc";
-			bool flag2 = false;
-			string text4 = Lang.Get(ref text3, ref flag2);
-			SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj, ref text2, ref text4);
+			text = UpdaterText.Get("mmst_button_restart");
+			text2 = UpdaterText.Get("mmst_button_restart_desc");
+			SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj, ref text, ref text2);
 		}
 		else
 		{
 			GameObject obj2 = g;
-			text = "mmst_button_checkupdate";
-			flag = false;
-			text2 = Lang.Get(ref text, ref flag);
-			string text3 = "mmst_button_checkupdate_desc";
-			bool flag2 = false;
-			string text4 = Lang.Get(ref text3, ref flag2);
-			SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj2, ref text2, ref text4);
+			text = UpdaterText.Get("mmst_button_checkupdate");
+			text2 = UpdaterText.Get("mmst_button_checkupdate_desc");
+			SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj2, ref text, ref text2);
 		}
 		((UnityEvent)button.onClick).AddListener((UnityAction)delegate
 		{
@@ -91,32 +82,24 @@ internal static class TogetherUIOverride
 					_CHECKFORUPDATEBUTTON_OnStageSuccess_isBound = true;
 					AutoUpdater.OnStageSuccess = (Action)Delegate.Combine(AutoUpdater.OnStageSuccess, (Action)delegate
 					{
-						AutoUpdater.LogMessage("Update staging succesful.");
+						AutoUpdater.LogMessage(UpdaterText.Get("au_stage_success"));
 						if (Plugin.IsExeSameAsInSteam())
 						{
 							_CHECKFORUPDATEBUTTON_IS_RESTART = true;
 							((Selectable)button).interactable = true;
 							GameObject obj5 = g;
-							string text9 = "mmst_button_restart";
-							bool flag5 = false;
-							string text10 = Lang.Get(ref text9, ref flag5);
-							string text11 = "mmst_button_restart_desc";
-							bool flag6 = false;
-							string text12 = Lang.Get(ref text11, ref flag6);
-							SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj5, ref text10, ref text12);
+							string text5 = UpdaterText.Get("mmst_button_restart");
+							string text6 = UpdaterText.Get("mmst_button_restart_desc");
+							SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj5, ref text5, ref text6);
 						}
 					});
 				}
 				AutoUpdater.StartChecking();
 				Util.PlayUISound((UISoundType)1, 1f, 1f);
 				GameObject obj4 = g;
-				string text5 = "mmst_button_checkupdate";
-				bool flag3 = false;
-				string text6 = Lang.Get(ref text5, ref flag3);
-				string text7 = "mmst_button_checkupdate_desc";
-				bool flag4 = false;
-				string text8 = Lang.Get(ref text7, ref flag4);
-				SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj4, ref text6, ref text8);
+				string text3 = UpdaterText.Get("mmst_button_checkupdate");
+				string text4 = UpdaterText.Get("mmst_button_checkupdate_desc");
+				SettingsMenu_Start_MultiplayerPatch.SetSettingNameAndTooltip(obj4, ref text3, ref text4);
 			}
 		});
 		RectTransform component = g.GetComponent<RectTransform>();
@@ -149,30 +132,26 @@ internal static class TogetherUIOverride
 		GUILayout.BeginHorizontal(Array.Empty<GUILayoutOption>());
 		if (_CHECKFORUPDATEBUTTON_IS_RESTART)
 		{
-			string text = "mmst_button_restart";
-			bool flag = false;
-			if (GUILayout.Button(Lang.Get(ref text, ref flag), Array.Empty<GUILayoutOption>()))
+			if (GUILayout.Button(UpdaterText.Get("mmst_button_restart"), Array.Empty<GUILayoutOption>()))
 			{
 				Util.DelayCallLambda(0.01f, (Delegate)(Action)delegate
 				{
 					Plugin.RestartGame();
 				});
 			}
-			text = "mmst_button_restart_desc";
-			UIMainMenu.DoTooltipOnLastGUIRect(ref text);
+			string text = UpdaterText.Get("mmst_button_restart_desc");
+			UIMainMenu.DoTooltipOnLastGUIRectNoLang(ref text);
 		}
 		else
 		{
-			string text = "mmst_button_checkupdate";
-			bool flag = false;
-			if (GUILayout.Button(Lang.Get(ref text, ref flag), Array.Empty<GUILayoutOption>()))
+			if (GUILayout.Button(UpdaterText.Get("mmst_button_checkupdate"), Array.Empty<GUILayoutOption>()))
 			{
 				if (!_CHECKFORUPDATEBUTTON_OnStageSuccess_isBound)
 				{
 					_CHECKFORUPDATEBUTTON_OnStageSuccess_isBound = true;
 					AutoUpdater.OnStageSuccess = (Action)Delegate.Combine(AutoUpdater.OnStageSuccess, (Action)delegate
 					{
-						AutoUpdater.LogMessage("Update staging succesful.");
+						AutoUpdater.LogMessage(UpdaterText.Get("au_stage_success"));
 						if (Plugin.IsExeSameAsInSteam())
 						{
 							_CHECKFORUPDATEBUTTON_IS_RESTART = true;
@@ -182,8 +161,8 @@ internal static class TogetherUIOverride
 				AutoUpdater.StartChecking();
 				Util.PlayUISound((UISoundType)1, 1f, 1f);
 			}
-			text = "mmst_button_checkupdate_desc";
-			UIMainMenu.DoTooltipOnLastGUIRect(ref text);
+			string text = UpdaterText.Get("mmst_button_checkupdate_desc");
+			UIMainMenu.DoTooltipOnLastGUIRectNoLang(ref text);
 		}
 		GUILayout.FlexibleSpace();
 		GUILayout.EndHorizontal();

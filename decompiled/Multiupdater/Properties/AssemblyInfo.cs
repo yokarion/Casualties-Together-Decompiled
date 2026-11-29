@@ -9,7 +9,7 @@ using System.Security.Permissions;
 [assembly: AssemblyCompany("Multiupdater")]
 [assembly: AssemblyConfiguration("ReleaseFullgame")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0+f4c25f9e76cc1314f205f78d3b26ef1b681c730a")]
+[assembly: AssemblyInformationalVersion("1.0.0+d61801696c9cc2b5ebe4b87d5fd1295a4858b792")]
 [assembly: AssemblyProduct("...of death, taxes and SHA checksums")]
 [assembly: AssemblyTitle("Multiupdater")]
 [assembly: AssemblyVersion("1.0.0.0")]
