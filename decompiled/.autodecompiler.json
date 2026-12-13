@@ -11,9 +11,9 @@
       "assemblyName": "Multiupdater",
       "assemblyVersion": "1.0.0.0",
       "targetFramework": ".NETStandard,Version=v2.1",
-      "sha256": "ec995a5bbd4ee08a05ad26fe1cf573f783f5494f2b0ccfba9dcdccb6bd23117f",
-      "sourceUrl": "https://github.com/creaturefeaturelarry/casualties-together/releases/tag/v5.5.6",
-      "sourceRef": "v5.5.6",
+      "sha256": "a63504964907734a5fd4b4c28bbe8419cc35781208a89f3ba75c83724e22b21b",
+      "sourceUrl": "https://github.com/creaturefeaturelarry/casualties-together/releases/tag/v5.5.8",
+      "sourceRef": "v5.5.8",
       "sourceFileCount": 11,
       "references": [
         {
@@ -36,7 +36,7 @@
         },
         {
           "name": "CasualtiesMP",
-          "version": "5.5.6.0",
+          "version": "5.5.7.0",
           "resolved": false,
           "framework": false
         },
